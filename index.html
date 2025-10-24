@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Task Board 0660</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="manifest" href="manifest.json">
+</head>
+<body>
+    <main class="app-container">
+        <section class="task-board" role="main" aria-labelledby="board-title">
+            <header class="task-board__header">
+                <h1 id="board-title">Student Task Board 0660</h1>
+                <button 
+                    type="button" 
+                    class="task-board__add-btn" 
+                    aria-label="Add new task to board"
+                    id="add-task-btn">
+                    <span class="btn-text">Add Task</span>
+                    <span class="btn-icon" aria-hidden="true">+</span>
+                </button>
+            </header>
+            
+            <ul 
+                id="task-list" 
+                class="task-board__list" 
+                role="list"
+                aria-live="polite"
+                aria-label="Current tasks">
+        
+            </ul>
+            
+            <form class="task-form" id="task-form" aria-hidden="true">
+                <div class="form-group">
+                    <label for="task-title">Task Title</label>
+                    <input 
+                        type="text" 
+                        id="task-title" 
+                        name="title" 
+                        required
+                        maxlength="100"
+                        aria-describedby="title-help">
+                    <span id="title-help" class="help-text">Enter a brief task description</span>
+                </div>
+                
+                <div class="form-group">
+                    <label for="task-priority">Priority</label>
+                    <select id="task-priority" name="priority">
+                        <option value="low">Low</option>
+                        <option value="medium" selected>Medium</option>
+                        <option value="high">High</option>
+                    </select>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Save Task</button>
+                    <button type="button" class="btn btn-secondary" id="cancel-btn">Cancel</button>
+                </div>
+            </form>
+        </section>
+    </main>
+    
+    <script src="app.js"></script>
+</body>
+</html>
